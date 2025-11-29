@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/api/utente")
+@RequestMapping("/api/user")
 public class UtenteController {
 
     private final UtenteService utenteService;

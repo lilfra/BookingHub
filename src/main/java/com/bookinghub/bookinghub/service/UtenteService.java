@@ -4,6 +4,7 @@ import com.bookinghub.bookinghub.dto.RegistrazioneUtenteRequest;
 import com.bookinghub.bookinghub.entity.Utente;
 import com.bookinghub.bookinghub.exception.EmailAlreadyRegisteredException;
 import com.bookinghub.bookinghub.repository.UtenteRepository;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import com.bookinghub.bookinghub.dto.ResponseRegistrazioneUtente;
 
@@ -13,9 +14,11 @@ import java.util.Optional;
 public class UtenteService {
 
     private final UtenteRepository utenteRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public UtenteService(UtenteRepository repository) {
+    public UtenteService(UtenteRepository repository, PasswordEncoder passwordEncoder) {
         this.utenteRepository = repository;
+        this.passwordEncoder = passwordEncoder;
     }
 
     public ResponseRegistrazioneUtente registraUtente(RegistrazioneUtenteRequest request) {
@@ -28,7 +31,7 @@ public class UtenteService {
                 request.getNome(),
                 request.getCognome(),
                 request.getIndirizzo(),
-                request.getPassword(),
+                passwordEncoder.encode(request.getPassword()),
                 request.getEmail(),
                 Utente.RuoloUtente.USER
         );
