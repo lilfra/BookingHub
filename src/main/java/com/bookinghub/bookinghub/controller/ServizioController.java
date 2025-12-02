@@ -1,8 +1,10 @@
 package com.bookinghub.bookinghub.controller;
 
+import com.bookinghub.bookinghub.dto.DettagliServizioResponse;
 import com.bookinghub.bookinghub.entity.Servizio;
-import com.bookinghub.bookinghub.repository.ServizioRepository;
+import com.bookinghub.bookinghub.service.ServizioService;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -12,15 +14,20 @@ import java.util.List;
 @RequestMapping("/api/services")
 public class ServizioController {
 
-    private final ServizioRepository repository;
+    private final ServizioService servizioService;
 
-    public ServizioController(ServizioRepository repository) {
-        this.repository = repository;
+    public ServizioController(ServizioService servizioService) {
+        this.servizioService = servizioService;
     }
 
     @GetMapping
-    public List<Servizio> getAllServizio() {
-        return repository.findAll();
+    public List<DettagliServizioResponse> getAllServizi() {
+        return servizioService.getAllServizi();
+    }
+
+    @GetMapping("/{id}")
+    public DettagliServizioResponse getById(@PathVariable Long id) {
+        return servizioService.findById(id);
     }
 
 }

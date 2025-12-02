@@ -49,11 +49,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         Long idUtente = jwtService.extractUserId(token);
         Utente.RuoloUtente ruolo;
         if (jwtService.extractRole(token) == null) {
-            System.out.println("Péorcodio");
             filterChain.doFilter(request, response);
             return;
         }
-        System.out.println("Ruolo valido");
 
         ruolo = Utente.RuoloUtente.valueOf(jwtService.extractRole(token));
 
@@ -62,7 +60,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             filterChain.doFilter(request, response);
             return;
         }
-        System.out.println("Utente presente");
 
         Utente utente = maybeUtente.get();
         String roleName = "ROLE_" + ruolo.name();
@@ -72,7 +69,6 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         Authentication authentication = new UsernamePasswordAuthenticationToken(utente, null, authorities);
 
         SecurityContextHolder.getContext().setAuthentication(authentication);
-        System.out.println("Autenticazione completa");
         filterChain.doFilter(request, response);
     }
 }

@@ -18,6 +18,7 @@ public class ServizioDataLoader {
             repository.save(new Servizio("Partita di calcio amichevole",
                     "partita 5vs5",
                     "Milano"));
+            repository.save(new Servizio("Escape Room Horror", "Stanza tematica horror in cui bisogns risolvere un'enigma", "Nola"));
         };
     }
 }
