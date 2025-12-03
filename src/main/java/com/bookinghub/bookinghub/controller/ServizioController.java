@@ -1,8 +1,10 @@
 package com.bookinghub.bookinghub.controller;
 
 import com.bookinghub.bookinghub.dto.DettagliServizioResponse;
+import com.bookinghub.bookinghub.dto.SlotPrenotazioneResponse;
 import com.bookinghub.bookinghub.entity.Servizio;
 import com.bookinghub.bookinghub.service.ServizioService;
+import com.bookinghub.bookinghub.service.SlotPrenotazioneService;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -15,9 +17,11 @@ import java.util.List;
 public class ServizioController {
 
     private final ServizioService servizioService;
+    private final SlotPrenotazioneService slotPrenotazioneService;
 
-    public ServizioController(ServizioService servizioService) {
+    public ServizioController(ServizioService servizioService, SlotPrenotazioneService slotPrenotazioneService) {
         this.servizioService = servizioService;
+        this.slotPrenotazioneService = slotPrenotazioneService;
     }
 
     @GetMapping
@@ -28,6 +32,11 @@ public class ServizioController {
     @GetMapping("/{id}")
     public DettagliServizioResponse getById(@PathVariable Long id) {
         return servizioService.findById(id);
+    }
+
+    @GetMapping("/{id}/disponibility")
+    public List<SlotPrenotazioneResponse> getDisponibilita(@PathVariable Long id) {
+        return slotPrenotazioneService.getDisponibilitaPerServizio(id);
     }
 
 }

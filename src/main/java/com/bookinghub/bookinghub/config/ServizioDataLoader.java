@@ -5,11 +5,13 @@ import com.bookinghub.bookinghub.repository.ServizioRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.annotation.Order;
 
 @Configuration
 public class ServizioDataLoader {
 
     @Bean
+    @Order(1)
     public CommandLineRunner initServizi(ServizioRepository repository) {
         return args -> {
             repository.save(new Servizio("Cena romantica",

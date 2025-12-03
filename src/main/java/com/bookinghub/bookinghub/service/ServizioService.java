@@ -39,9 +39,10 @@ public class ServizioService {
     public DettagliServizioResponse findById(Long servizioId) {
         Optional<Servizio> byId = servizioRepository.findById(servizioId);
 
-        if (byId.isEmpty())
-            throw new ServizioNotFoundException("Servizio con id:" + servizioId + " non trovato");
-
+        if (byId.isEmpty()) {
+            System.out.print("Eccezione lanciata");
+            throw new ServizioNotFoundException("Servizio con id:" + servizioId + " non trovato!");
+        }
         Servizio servizio = byId.get();
         DettagliServizioResponse dettagliServizioResponse = new DettagliServizioResponse();
 
