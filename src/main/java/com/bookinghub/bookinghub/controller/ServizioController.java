@@ -1,14 +1,13 @@
 package com.bookinghub.bookinghub.controller;
 
 import com.bookinghub.bookinghub.dto.DettagliServizioResponse;
+import com.bookinghub.bookinghub.dto.PrenotationResponse;
 import com.bookinghub.bookinghub.dto.SlotPrenotazioneResponse;
-import com.bookinghub.bookinghub.entity.Servizio;
+import com.bookinghub.bookinghub.entity.Utente;
 import com.bookinghub.bookinghub.service.ServizioService;
 import com.bookinghub.bookinghub.service.SlotPrenotazioneService;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -29,14 +28,20 @@ public class ServizioController {
         return servizioService.getAllServizi();
     }
 
-    @GetMapping("/{id}")
-    public DettagliServizioResponse getById(@PathVariable Long id) {
-        return servizioService.findById(id);
+    @GetMapping("/{serviceId}")
+    public DettagliServizioResponse getById(@PathVariable Long serviceId) {
+        return servizioService.findById(serviceId);
     }
 
-    @GetMapping("/{id}/disponibility")
-    public List<SlotPrenotazioneResponse> getDisponibilita(@PathVariable Long id) {
-        return slotPrenotazioneService.getDisponibilitaPerServizio(id);
+    @GetMapping("/{serviceId}/disponibility")
+    public List<SlotPrenotazioneResponse> getDisponibilita(@PathVariable Long serviceId) {
+        return slotPrenotazioneService.getDisponibilitaPerServizio(serviceId);
+    }
+
+    @PostMapping("/{serviceId}/slots/{slotId}/prenotation")
+    public PrenotationResponse prenotaSlot(@PathVariable Long serviceId, @PathVariable Long slotId, @AuthenticationPrincipal Utente utente) {
+        // chiama il metodo per prenotare di slotPrenotazioneService
+        return slotPrenotazioneService.prenotaSlot(serviceId, slotId, utente);
     }
 
 }

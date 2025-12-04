@@ -1,9 +1,13 @@
 package com.bookinghub.bookinghub.service;
 
+import com.bookinghub.bookinghub.dto.PrenotationResponse;
 import com.bookinghub.bookinghub.dto.SlotPrenotazioneResponse;
 import com.bookinghub.bookinghub.entity.Servizio;
 import com.bookinghub.bookinghub.entity.SlotPrenotazione;
+import com.bookinghub.bookinghub.entity.Utente;
+import com.bookinghub.bookinghub.exception.PrenotationSlotNotExistException;
 import com.bookinghub.bookinghub.exception.ServizioNotFoundException;
+import com.bookinghub.bookinghub.exception.SlotAlreadyBookedException;
 import com.bookinghub.bookinghub.repository.ServizioRepository;
 import com.bookinghub.bookinghub.repository.SlotPrenotazioneRepository;
 import org.springframework.stereotype.Service;
@@ -46,5 +50,39 @@ public class SlotPrenotazioneService {
 
         return body;
 
+    }
+
+    public PrenotationResponse prenotaSlot(Long servizioId, Long slotId, Utente utente) {
+        Optional<Servizio> servizioById = servizioRepository.findById(servizioId);
+        Optional<SlotPrenotazione> slotById = slotPrenotazioneRepository.findById(slotId);
+
+        if (servizioById.isEmpty())
+            throw new ServizioNotFoundException("Servizio non trovato!");
+
+        if (slotById.isEmpty())
+            throw new PrenotationSlotNotExistException("Slot prenotazione non disponibile o inesistente");
+
+        SlotPrenotazione slot = slotById.get();
+
+        if (!servizioId.equals(slot.getServizio().getId()))
+            throw new ServizioNotFoundException("Servizio non trovato");
+
+        if (slot.isPrenotato())
+            throw new SlotAlreadyBookedException("Slot già prenotato");
+
+        slot.setPrenotato(true);
+        slot.setUtente(utente);
+        slotPrenotazioneRepository.save(slot);
+
+        PrenotationResponse prenotationResponse = new PrenotationResponse();
+
+        prenotationResponse.setIdSlot(slot.getId());
+        prenotationResponse.setNomeServizio(slot.getServizio().getNome());
+        prenotationResponse.setUtenteEmail(slot.getUtente().getEmail());
+        prenotationResponse.setData(slot.getData());
+        prenotationResponse.setOraInizio(slot.getOraInizio());
+        prenotationResponse.setOraFine(slot.getOraFine());
+
+        return prenotationResponse;
     }
 }

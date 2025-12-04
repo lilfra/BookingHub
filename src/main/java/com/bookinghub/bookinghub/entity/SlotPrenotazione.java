@@ -25,6 +25,9 @@ public class SlotPrenotazione {
     private LocalTime oraInizio;
     private LocalTime oraFine;
     private boolean prenotato;
+    @ManyToOne
+    @JoinColumn(name = "utente_id")
+    private Utente utente;
 
     protected SlotPrenotazione() {}
 
