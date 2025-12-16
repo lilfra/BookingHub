@@ -47,4 +47,17 @@ public class UtenteService {
 
         return r;
     }
+
+    public boolean setUtenteRuolo(Long id, Utente.RuoloUtente ruolo) {
+        Optional<Utente> byId = utenteRepository.findById(id);
+
+        if(byId.isEmpty())
+            return false;
+
+        Utente utente = byId.get();
+        utente.setRuolo(ruolo);
+        utenteRepository.save(utente);
+
+        return true;
+    }
 }

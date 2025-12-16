@@ -1,9 +1,8 @@
 package com.bookinghub.bookinghub.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
+
+import java.util.List;
 
 @Entity
 @Table(name = "servizio")
@@ -15,6 +14,10 @@ public class Servizio {
     private String nome;
     private String descrizione;
     private String localita;
+    @OneToMany(mappedBy = "servizio",
+            cascade = CascadeType.REMOVE,
+            orphanRemoval = true)
+    private List<SlotPrenotazione> slots;
 
     protected Servizio() {}
 

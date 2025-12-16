@@ -46,6 +46,9 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.POST, "/api/user").permitAll()
                                 .requestMatchers(HttpMethod.POST, "/api/auth/login").permitAll()
+
+                                .requestMatchers("/api/admin/**").hasRole("ADMIN")
+
                                 .requestMatchers("/api/services/**").authenticated()
                                 .anyRequest().denyAll())
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);

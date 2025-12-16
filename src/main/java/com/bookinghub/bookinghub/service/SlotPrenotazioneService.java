@@ -35,7 +35,7 @@ public class SlotPrenotazioneService {
             throw new ServizioNotFoundException("Servizio con id:" + servizioId + " non esistente");
 
         List<SlotPrenotazione> prenotazioni = slotPrenotazioneRepository
-                .findByServizioIdAndPrenotatoFalseAndDataGreaterThanEqual(servizioId, LocalDate.now());
+                .findByServizio_IdAndPrenotatoFalseAndDataGreaterThanEqual(servizioId, LocalDate.now());
 
         List<SlotPrenotazioneResponse> body = new ArrayList<>();
 

@@ -28,4 +28,12 @@ public class Utente {
         USER,
         ADMIN
     }
+
+    public Utente(String nome, String cognome, String indirizzo, String password, String email) {
+        this.nome = nome;
+        this.cognome = cognome;
+        this.indirizzo = indirizzo;
+        this.password = password;
+        this.email = email;
+    }
 }

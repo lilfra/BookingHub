@@ -68,6 +68,11 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         Authentication authentication = new UsernamePasswordAuthenticationToken(utente, null, authorities);
 
         SecurityContextHolder.getContext().setAuthentication(authentication);
+
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        System.out.println(">>> JwtFilter: URI = " + request.getRequestURI());
+        System.out.println(">>> JwtFilter: auth = " + auth);
+
         filterChain.doFilter(request, response);
     }
 }

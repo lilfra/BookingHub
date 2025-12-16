@@ -2,6 +2,7 @@ package com.bookinghub.bookinghub.config;
 
 import com.bookinghub.bookinghub.dto.ErrorResponse;
 import com.bookinghub.bookinghub.exception.EmailAlreadyRegisteredException;
+import com.bookinghub.bookinghub.exception.ServizioConPrenotazioniAttiveException;
 import com.bookinghub.bookinghub.exception.ServizioNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -31,4 +32,11 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(body);
     }
 
+    @ExceptionHandler(ServizioConPrenotazioniAttiveException.class)
+    public ResponseEntity<ErrorResponse> handleServizioConPrenotazioniAttive(ServizioConPrenotazioniAttiveException ex) {
+        ErrorResponse body = new ErrorResponse();
+        body.setStatus(HttpStatus.BAD_REQUEST.value());       // QUI decidi tu: BAD_REQUEST o CONFLICT
+        body.setMessage(ex.getMessage());
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(body);
+    }
 }

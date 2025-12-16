@@ -40,7 +40,6 @@ public class ServizioController {
 
     @PostMapping("/{serviceId}/slots/{slotId}/prenotation")
     public PrenotationResponse prenotaSlot(@PathVariable Long serviceId, @PathVariable Long slotId, @AuthenticationPrincipal Utente utente) {
-        // chiama il metodo per prenotare di slotPrenotazioneService
         return slotPrenotazioneService.prenotaSlot(serviceId, slotId, utente);
     }
 

@@ -8,7 +8,8 @@ import java.util.List;
 
 public interface SlotPrenotazioneRepository extends JpaRepository<SlotPrenotazione, Long> {
 
-    List<SlotPrenotazione> findByServizioIdAndPrenotatoFalse(Long servizioId);
-    List<SlotPrenotazione> findByServizioIdAndPrenotatoFalseAndDataGreaterThanEqual(Long servizioId, LocalDate data);
+    List<SlotPrenotazione> findByServizio_IdAndPrenotatoFalse(Long servizioId);
+    List<SlotPrenotazione> findByServizio_IdAndPrenotatoFalseAndDataGreaterThanEqual(Long servizioId, LocalDate data);
+    boolean existsByServizio_IdAndPrenotatoTrue(Long servizioId);
 
 }
